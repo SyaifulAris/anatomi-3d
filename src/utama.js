@@ -169,6 +169,7 @@ function pasangAnim() {
 // ---------- mula ----------
 let pasang; addEventListener('beforeinstallprompt', e => { e.preventDefault(); pasang = e; if (K.tab === 'alat') lukisPanel(); });
 function bahasa() { document.documentElement.lang = en ? 'en' : 'ms'; $('#q').placeholder = T('Cari organ, otot, tulang, saraf', 'Search organs, muscles, bones, nerves'); $('#q').setAttribute('aria-label', $('#q').placeholder); const b = $('#bhs'); b.textContent = en ? 'BM' : 'EN'; b.setAttribute('aria-label', en ? 'Tukar ke Bahasa Melayu' : 'Switch to English'); tabs(); cepat(); bina(); strip(); konteks(); info(); if (K.tab) lukisPanel(); if (K.label) labelkan(); }
+$('#bhs').addEventListener('click', () => { en = en ? 0 : 1; simpan.set('en', !!en); bahasa(); });
 async function mula() {
   if (simpan.get('cerah')) document.documentElement.classList.add('cerah'); const prog = (v, t) => { $('#mulaP').value = v; if (t) $('#mulaT').textContent = t; };
   try { E = new Enjin($('#gl')); } catch { prog(0, T('Peranti atau pelayar ini tidak menyokong WebGL 2. Kemas kini pelayar anda.', 'This device or browser does not support WebGL 2. Update your browser.')); return; }
