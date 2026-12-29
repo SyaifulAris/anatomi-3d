@@ -1,50 +1,51 @@
-# Anatomi 3D
+# Anatomy 3D
 
-Atlas anatomi manusia 3D dwibahasa (Bahasa Melayu dan Inggeris) untuk pelajar perubatan, doktor dan penerangan kepada pesakit.
+An interactive 3D human anatomy atlas for medical students, doctors and patient education.
 
-**Buka aplikasi: https://syaifularis.github.io/anatomi-3d/**
+**Open the app: https://syaifularis.github.io/anatomi-3d/**
 
-## Pasang
+## Install
 
-| Peranti | Cara |
+| Device | How |
 |---|---|
-| iPhone / iPad | Buka pautan di Safari, tekan Kongsi, pilih Add to Home Screen |
-| Android | Buka di Chrome, menu ⋮, Install app |
-| Windows | Buka di Edge atau Chrome, tekan ikon pasang di bar alamat |
+| iPhone / iPad | Open the link in Safari, tap Share, choose Add to Home Screen |
+| Android | Open in Chrome, ⋮ menu, Install app |
+| Windows | Open in Edge or Chrome, click the install icon in the address bar |
 
-Selepas dibuka sekali dengan internet, aplikasi boleh digunakan tanpa internet.
+After it has been opened once online, the app works without internet.
 
-## Apa yang ada
+## Features
 
-- Lebih 3,000 struktur daripada 19 kumpulan sistem, dengan nama Latin (Terminologia Anatomica)
-- Jalur lapisan: tarik pisau ke bawah dari kulit, otot, salur darah, organ hingga tulang
-- 16 paparan organ yang boleh dibuka lapisan demi lapisan atau dipisahkan
-- Gerakan: jantung berdegup, bernafas, aliran darah, peristalsis, isyarat saraf, siku dan lutut membengkok
-- Penerangan "Untuk pesakit" dan "Klinikal"; origo, insersi, saraf dan tindakan bagi 88 otot atau bahagian otot
-- Keratan sagital, koronal dan aksial; label; lukis dan kongsi gambar; kuiz
+- More than 3,000 structures in 19 groups, with Latin names (Terminologia Anatomica)
+- Layer strip: drag the blade down from skin through muscles, vessels and organs to bone
+- 16 organ views that can be peeled layer by layer or pulled apart
+- Motion: heartbeat, breathing, blood flow, peristalsis, nerve signals, elbow and knee bending
+- "For patients" and "Clinical" explanations; origin, insertion, nerve and action for 88 muscles or muscle parts
+- Sagittal, coronal and axial cross-sections, labels, draw and share, quiz
+- English by default. The BM button switches to Bahasa Melayu.
 
-## Had
+## Limits
 
-- Model ialah lelaki dewasa. Organ pembiakan wanita tiada dalam sumber.
-- Gerakan ialah ilustrasi, bukan simulasi fisiologi atau biomekanik.
-- Untuk pendidikan sahaja, bukan untuk diagnosis atau panduan pembedahan. Kandungan klinikal perlu disemak pakar sebelum penggunaan rasmi.
+- The model is an adult male. The source has no female reproductive organs.
+- Motion is illustrative, not a physiological or biomechanical simulation.
+- For education only, not for diagnosis or surgical guidance. Clinical content needs specialist review before official use.
 
-## Pautan terus
+## Direct links
 
-`#v=jantung` membuka paparan organ (otak, jantung, paru, hati, hadam, buahpinggang, mata, telinga, tengkorak, belakang, bahu, tangan, lutut, kaki, endokrin, pembiakan). `#p=Femur` membuka satu struktur.
+`#v=jantung` opens an organ view. The codes are: otak (brain), jantung (heart), paru (lungs), hati (liver), hadam (digestive tract), buahpinggang (kidneys), mata (eye), telinga (ear), tengkorak (skull), belakang (spine), bahu (shoulder), tangan (hand), lutut (knee), kaki (foot), endokrin (endocrine), pembiakan (male reproductive). `#p=Femur` opens a single structure.
 
-## Ubah kandungan
+## Editing content
 
-- `src/klinik.js`: penerangan pesakit dan klinikal
-- `src/otot.js`: origo, insersi, saraf, tindakan
-- `tools/nama.mjs`: nama Melayu
+- `src/klinik.js`: patient and clinical explanations
+- `src/otot.js`: origin, insertion, nerve, action
+- `tools/nama.mjs`: Malay names
 
-Setiap perubahan pada `main` diterbitkan secara automatik oleh GitHub Actions. Model 3D dibina semula hanya apabila fail dalam `tools/` berubah.
+Every change to `main` is published automatically by GitHub Actions. The 3D model is rebuilt only when files in `tools/` change.
 
-## Sumber dan lesen
+## Sources and licence
 
-- Model: [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) (Gauthier Kervyn, Marcin Zielinski), CC BY-SA 4.0, berasaskan *BodyParts3D, © The Database Center for Life Science*, CC BY-SA 2.1 Japan
-- Huraian struktur: Wikipedia melalui Z-Anatomy, CC BY-SA
-- Perubahan: mesh diringkaskan dan dimampatkan; warna, kumpulan dan lapisan disusun semula; kain penutup ditambah. Label sumber dibetulkan: bahagian atas dan bawah trapezius, sisi ligamen temporomandibular lateral, dan bahagian kolon, rektum dan usus kecil. Label origo/insersi sumber tidak digunakan kerana tidak konsisten.
+- Models: [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) (Gauthier Kervyn, Marcin Zielinski), CC BY-SA 4.0, based on *BodyParts3D, © The Database Center for Life Science*, CC BY-SA 2.1 Japan
+- Structure descriptions: Wikipedia via Z-Anatomy, CC BY-SA
+- Changes: meshes simplified and compressed; colours, groups and layers reorganised; a cloth covering added. Source labels corrected: upper and lower trapezius, sides of the lateral temporomandibular ligament, and parts of the colon, rectum and small intestine. The source origin/insertion labels are not used because they are inconsistent.
 
-Seluruh projek ini dikongsi di bawah [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+This whole project is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
