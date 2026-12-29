@@ -1,0 +1,48 @@
+name: Bina dan terbitkan
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+    inputs:
+      bina_semula: { description: 'Bina semula model 3D daripada sumber Z-Anatomy', type: boolean, default: false }
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: terbit, cancel-in-progress: false }
+env:
+  Z_ANATOMY: eac6a02a7f638e651e3032cd87205a0341b5ec04
+jobs:
+  bina:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - id: cek
+        run: |
+          H=$(cat tools/*.py tools/*.mjs tools/views.json | sha256sum | cut -c1-16)
+          echo "h=$H" >> "$GITHUB_OUTPUT"
+          if [ "$(cat public/data/versi.txt 2>/dev/null)" = "$H" ] && [ "${{ inputs.bina_semula }}" != "true" ]; then echo "perlu=0" >> "$GITHUB_OUTPUT"; else echo "perlu=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.cek.outputs.perlu == '1'
+        uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Bina model 3D daripada Z-Anatomy
+        if: steps.cek.outputs.perlu == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+          pip install -q bpy==5.3.1 numpy pillow playwright && playwright install --with-deps chromium
+          mkdir -p /tmp/z && cd /tmp/z && git init -q && git fetch -q --depth 1 https://github.com/Z-Anatomy/Models-of-human-anatomy $Z_ANATOMY && git checkout -q FETCH_HEAD && unzip -q Z-Anatomy.zip -d buka && cd "$GITHUB_WORKSPACE"
+          python tools/01_export.py /tmp/z/buka/Z-Anatomy/Startup.blend /tmp/raw
+          node --max-old-space-size=6000 tools/02_build.mjs /tmp/raw /tmp/z/TA2.csv public/data
+          mkdir -p public/organ && npx vite build && (npx vite preview --port 4173 &) && sleep 4 && python tools/03_gambar.py
+          echo "${{ steps.cek.outputs.h }}" > public/data/versi.txt
+      - run: npm test
+      - name: Simpan model yang dibina ke dalam repo
+        if: steps.cek.outputs.perlu == '1'
+        run: |
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f public && git commit -qm 'Model 3D dibina daripada Z-Anatomy' && git pull -q --rebase && git push -q
+      - run: npx vite build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: p
+        uses: actions/deploy-pages@v4
