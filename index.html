@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anatomi 3D</title>
+<meta name="description" content="Atlas anatomi manusia 3D: buka lapisan demi lapisan, lihat organ bergerak, terangkan kepada pesakit.">
+<meta name="theme-color" content="#1c4a4c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anatomi 3D">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+</head>
+<body>
+<canvas id="gl" aria-label="Model anatomi 3D"></canvas>
+<svg id="garis" aria-hidden="true"></svg><div id="label"></div><canvas id="pen" hidden></canvas>
+<header id="atas">
+  <div id="cari"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><ul id="hasil" hidden></ul></div>
+  <button id="bhs" class="kecil"></button>
+</header>
+<div id="konteks" hidden></div>
+<div id="teras"><output id="terasNama"></output><div id="strip" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"><div id="pisau"></div></div></div>
+<div id="cepat"></div>
+<section id="info" hidden aria-live="polite"></section>
+<section id="panel" hidden></section>
+<nav id="tab"></nav>
+<div id="mula"><div><h1>Anatomi 3D</h1><p id="mulaT">Memuatkan model…</p><progress id="mulaP" max="100" value="3"></progress></div></div>
+<div id="toast" role="status"></div>
+<script type="module" src="/src/utama.js"></script>
+</body>
+</html>
